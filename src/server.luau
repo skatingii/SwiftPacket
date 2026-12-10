@@ -309,6 +309,7 @@ const function Admit(Player: Player, Definition: Definition, ...: any): boolean
 
 		if not Allowed then
 			Configuration.Warn(`[swiftpacket] {Player.Name} hit the rate limit on {Definition.Name}`)
+			Definition.OnRejected:Fire(Player, "RateLimit", ...)
 
 			return false
 		end
@@ -321,6 +322,7 @@ const function Admit(Player: Player, Definition: Definition, ...: any): boolean
 
 		if not Ok or Valid ~= true then
 			Configuration.Warn(`[swiftpacket] validation rejected {Definition.Name} from {Player.Name}`)
+			Definition.OnRejected:Fire(Player, "Validate", ...)
 
 			return false
 		end

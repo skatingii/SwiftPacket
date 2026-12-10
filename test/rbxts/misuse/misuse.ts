@@ -18,5 +18,7 @@ Packets.GetQuality.Timeout(5, "Ultra");
 Packets.Chat.OnServerEvent.Connect((player, message: number) => {});
 // @ts-expect-error
 Packets.Ping.Fire(1);
+// @ts-expect-error
+Packets.Chat.OnRejected.Connect((player, reason: number) => {});
 
 export = wrong;

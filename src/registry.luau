@@ -27,6 +27,7 @@ export type Definition = {
 	Validator: ((Player, ...any) -> boolean)?,
 	OnServerEvent: Signal.Signal,
 	OnClientEvent: Signal.Signal,
+	OnRejected: Signal.Signal,
 	OnServerInvoke: ((Player, ...any) -> ...any)?,
 	OnClientInvoke: ((...any) -> ...any)?,
 }

@@ -53,6 +53,15 @@ const Move =
 	SwiftPacket("Move", SwiftPacket.Vector3F24, SwiftPacket.Range(SwiftPacket.U8, 0, 100)):Unreliable():RateLimit(30, 1)
 Move:Fire(Vector3.zero, 50)
 
+Move.OnRejected:Connect(function(Player, Reason, Position, Speed)
+	const Name: string = Player.Name
+	const Limited: boolean = Reason == "RateLimit"
+	const Where: Vector3 = Position
+	const HowFast: number = Speed
+
+	print(Name, Limited, Where, HowFast)
+end)
+
 const GetLevel =
 	SwiftPacket("GetLevel", SwiftPacket.String):Response(SwiftPacket.U8, SwiftPacket.Boolean):Timeout(5, 0, false)
 

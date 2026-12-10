@@ -77,6 +77,7 @@ const function MakeDefinition(
 		Reliable = true,
 		OnServerEvent = Signal.New(),
 		OnClientEvent = Signal.New(),
+		OnRejected = Signal.New(),
 	}
 end
 

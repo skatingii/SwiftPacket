@@ -7,6 +7,8 @@ declare namespace SwiftPacket {
 
 	type Flatten<T> = { [K in keyof T]: T[K] };
 
+	type RejectReason = "RateLimit" | "Validate";
+
 	interface Options {
 		Logging?: boolean;
 		IncomingBytesPerSecond?: number;
@@ -29,6 +31,7 @@ declare namespace SwiftPacket {
 		readonly Name: string;
 		readonly OnServerEvent: Signal<[player: Player, ...args: A]>;
 		readonly OnClientEvent: Signal<A>;
+		readonly OnRejected: Signal<[player: Player, reason: RejectReason, ...args: A]>;
 		Fire(...args: A): void;
 		FireClient(player: Player, ...args: A): void;
 		FireClients(players: ReadonlyArray<Player>, ...args: A): void;
@@ -45,6 +48,7 @@ declare namespace SwiftPacket {
 		readonly Name: string;
 		OnServerInvoke?: (player: Player, ...args: A) => Results<R>;
 		OnClientInvoke?: (...args: A) => Results<R>;
+		readonly OnRejected: Signal<[player: Player, reason: RejectReason, ...args: A]>;
 		Fire(...args: A): Results<R>;
 		FireClient(player: Player, ...args: A): Results<R>;
 		SetServerInvoke(handler: (player: Player, ...args: A) => Results<R>): Request<A, R>;

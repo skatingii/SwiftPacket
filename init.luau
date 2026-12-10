@@ -13,6 +13,7 @@
 const SwiftPacket = require("@self/src")
 
 export type Options = SwiftPacket.Options
+export type RejectReason = SwiftPacket.RejectReason
 export type Connection = SwiftPacket.Connection
 export type Signal<A...> = SwiftPacket.Signal<A...>
 export type Request<A..., B...> = SwiftPacket.Request<A..., B...>

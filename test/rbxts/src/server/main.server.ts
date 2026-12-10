@@ -3,6 +3,12 @@ import { Inventory, Packets } from "shared/packets";
 
 Packets.Chat.Validate((player, message) => message.size() <= 200);
 
+Packets.Chat.OnRejected.Connect((player, reason, message) => {
+	if (reason === "RateLimit") {
+		warn(`${player.Name} sent ${message.size()} characters too fast`);
+	}
+});
+
 Packets.Chat.OnServerEvent.Connect((player, message) => {
 	Packets.ChatMessage.Fire(player, message);
 });

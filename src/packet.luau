@@ -60,6 +60,7 @@ function Packet.New(Name: string, Parameters: Schema.Arguments): Packet
 		Reliable = true,
 		OnServerEvent = Signal.New(),
 		OnClientEvent = Signal.New(),
+		OnRejected = Signal.New(),
 	}
 
 	const self: Packet = setmetatable(State, Packet)

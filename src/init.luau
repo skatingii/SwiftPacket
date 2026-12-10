@@ -21,6 +21,8 @@ const Server = require("@self/server")
 
 export type Options = Configuration.Options
 
+export type RejectReason = "RateLimit" | "Validate"
+
 export type Connection = {
 	Connected: boolean,
 	Disconnect: (self: Connection) -> (),
@@ -37,6 +39,7 @@ export type Request<A..., B...> = {
 	Name: string,
 	OnServerInvoke: ((Player: Player, A...) -> B...)?,
 	OnClientInvoke: ((A...) -> B...)?,
+	OnRejected: Signal<(Player, RejectReason, A...)>,
 	Fire: (self: Request<A..., B...>, A...) -> B...,
 	FireClient: (self: Request<A..., B...>, Player: Player, A...) -> B...,
 	SetServerInvoke: (self: Request<A..., B...>, Handler: (Player: Player, A...) -> B...) -> Request<A..., B...>,
@@ -52,6 +55,7 @@ export type Event<A...> = {
 	Name: string,
 	OnServerEvent: Signal<(Player, A...)>,
 	OnClientEvent: Signal<A...>,
+	OnRejected: Signal<(Player, RejectReason, A...)>,
 	Fire: (self: Event<A...>, A...) -> (),
 	FireClient: (self: Event<A...>, Player: Player, A...) -> (),
 	FireClients: (self: Event<A...>, Players: { Player }, A...) -> (),
