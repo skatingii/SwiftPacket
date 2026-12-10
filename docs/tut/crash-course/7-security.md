@@ -52,6 +52,16 @@ end)
 A rejected event is dropped. A rejected request is answered with its timeout
 values straight away.
 
+To react to a rejection, such as kicking a player who keeps spamming, connect
+to `OnRejected`. It receives the player, the reason (`"RateLimit"` or
+`"Validate"`) and the values they sent:
+
+```luau
+Attack.OnRejected:Connect(function(Player, Reason, Slot)
+    warn(`{Player.Name} was rejected by {Reason}`)
+end)
+```
+
 ## Logging
 
 Rejections are logged as warnings while `Logging` is on. It defaults to on in

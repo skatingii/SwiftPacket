@@ -176,6 +176,33 @@ See [Signal](signal.md).
   Server side. Runs before any handler for messages from clients. Anything
   other than `true`, including an error, rejects the message.
 
+### OnRejected
+
+- **Type**
+
+  ```luau
+  type RejectReason = "RateLimit" | "Validate"
+
+  Event.OnRejected: Signal<(Player, RejectReason, A...)>
+  ```
+
+- **Details**
+
+  Server side. Fires when `RateLimit()` or `Validate()` rejects a message from
+  a client, with the player, the reason and the values that were sent. The
+  message itself is still dropped, and a rejected request is still answered with
+  its timeout values. It fires whether `Logging` is on or off.
+
+- **Example**
+
+  ```luau
+  Packets.Chat.OnRejected:Connect(function(Player, Reason, Message)
+      if Reason == "RateLimit" then
+          warn(`{Player.Name} is sending chat messages too fast`)
+      end
+  end)
+  ```
+
 ## Serialization
 
 ### Serialize()
