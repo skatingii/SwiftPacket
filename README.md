@@ -30,7 +30,7 @@ your `wally.toml`:
 
 ```toml
 [dependencies]
-SwiftPacket = "skatingii/swiftpacket@0.1.4"
+SwiftPacket = "skatingii/swiftpacket@0.1.5"
 ```
 
 With [roblox-ts](https://roblox-ts.com), install it from
